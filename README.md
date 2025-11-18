@@ -1,61 +1,99 @@
-# Exemplo: Compilação Separada em C
+# Compilação Separada em C
 
-Pequena demonstração de como separar **protótipos** (`.h`) e **implementações** (`.c`) usando `make` para automatizar a compilação. Ideal para estudantes que estão migrando de exemplos monolíticos para projetos modulares em C.
+Projeto demonstrando modularização e compilação separada em linguagem C.
 
-## Pré-requisitos
-- Compilador C compatível com C11 (ex.: `gcc` ou `clang`)
-- `make`
+## Descrição
+
+Este projeto implementa operações aritméticas usando compilação separada, onde cada operação é implementada em seu próprio módulo (arquivo .h e .c). A estrutura modular facilita manutenção, reusabilidade e compilação eficiente.
+
+## Operações Implementadas
+
+- **Soma**: Adição de dois números inteiros
+- **Subtração**: Subtração de dois números inteiros
+- **Multiplicação**: Multiplicação de dois números inteiros
+- **Divisão**: Divisão inteira de dois números
+- **Módulo**: Resto da divisão inteira
+- **Máximo**: Retorna o maior entre dois números
 
 ## Estrutura do Projeto
+
 ```
-.
-├── main.c          # Programa principal
-├── soma.c/.h       # Função soma
-├── subtrai.c/.h    # Função subtrai
-├── Makefile        # Regras de compilação
-├── .gitignore      # Ignora artefatos de build
-└── README.md       # Guia do projeto
+ComilaSeparadoC/
+├── main.c                    # Programa principal
+├── soma.c / soma.h           # Módulo de soma
+├── subtrai.c / subtrai.h     # Módulo de subtração
+├── multiplica.c / multiplica.h # Módulo de multiplicação
+├── divisao.c / divisao.h     # Módulo de divisão
+├── modulo.c / modulo.h       # Módulo de resto
+├── maximo.c / maximo.h       # Módulo de máximo
+├── Makefile                  # Automação da compilação
+└── README.md                 # Este arquivo
 ```
 
 ## Como Compilar
+
 ```bash
 make
 ```
-Isso compila cada `.c` em um `.o` e depois gera o executável `main`.
+
+O comando acima compila todos os módulos e gera o executável `main.exe` (Windows) ou `main` (Linux).
 
 ## Como Executar
+
+### Windows (PowerShell):
+```powershell
+.\main.exe
+```
+
+### Linux/Mac:
+```bash
+./main
+```
+
+### Ou use:
 ```bash
 make run
 ```
-Saída esperada:
+
+## Exemplo de Saída
+
 ```
-s = 3
+10 + 5 = 15
+10 - 5 = 5
+10 * 5 = 50
+10 / 2 = 5
+10 % 3 = 1
+15 max 7 = 15
 ```
 
 ## Como Limpar
+
+Remove arquivos compilados (`.o`) e executável:
+
 ```bash
 make clean
 ```
-Remove o executável e todos os objetos.
 
 ## Conceitos Demonstrados
-- **Headers (`.h`)**: contêm apenas os protótipos e incluem *include guards* para evitar múltiplas inclusões (`soma.h`, `subtrai.h`).
-- **Implementações (`.c`)**: possuem o código real e incluem seu respectivo header para manter as assinaturas sincronizadas.
-- **Programa principal**: `main.c` inclui somente headers e coordena o fluxo chamando as funções de cada módulo.
-- **Makefile**: recompila apenas o necessário a cada alteração e oferece alvos utilitários (`run`, `clean`).
 
-## Próximos Passos Sugestões
-1. Criar novos módulos (ex.: `multiplica.c/.h`).
-2. Referenciar os novos headers em `main.c`.
-3. Adicionar os novos objetos no `Makefile`.
-4. Escrever casos de teste simples usando asserts ou uma mini suíte.
+- **Separação de interface e implementação**: Headers (.h) vs Implementation (.c)
+- **Include guards**: Prevenção de inclusão múltipla
+- **Compilação modular**: Cada módulo compila independentemente
+- **Recompilação incremental**: Apenas arquivos modificados são recompilados
+- **Makefile com variáveis**: Automação eficiente do build
 
-## Publicando no GitHub
-1. Execute `git init` dentro desta pasta.
-2. Adicione os arquivos: `git add .`.
-3. Faça o primeiro commit: `git commit -m "Initial commit"`.
-4. Crie um repositório vazio no GitHub.
-5. Adicione o remoto: `git remote add origin git@github.com:SEU_USUARIO/SEU_REPO.git`.
-6. Envie o código: `git push -u origin main` (ou `master`, conforme o padrão do seu repositório).
+## Flags de Compilação
 
-Bons estudos! 🚀
+O projeto usa as seguintes flags do GCC:
+
+- `-Wall -Wextra`: Ativa warnings importantes
+- `-pedantic`: Força conformidade estrita com o padrão C
+- `-std=c11`: Usa o padrão C11 (2011)
+
+## Autor
+
+Desenvolvido como exercício da disciplina de Compiladores.
+
+## Licença
+
+Projeto educacional de código aberto.

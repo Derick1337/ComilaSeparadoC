@@ -1,6 +1,9 @@
-# Build artifacts
-main
+# Object files
 *.o
 
-# macOS metadata
-.DS_Store
+# Executables
+main.exe
+main
+
+# Windows specific
+*.exe
